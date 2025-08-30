@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Calculator - History & Export</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">Smart Calculator</h1>
+            <p class="subtitle">Advanced calculations with LaTeX rendering and history tracking</p>
+        </header>
+
+        <!-- Main Calculator Layout -->
+        <div class="calculator-layout">
+            <!-- Calculator Section -->
+            <div class="calculator-section">
+                <div class="calculator">
+                    <!-- Display -->
+                    <div class="display-container">
+                        <div class="display" id="display">0</div>
+                        <div class="latex-display" id="latexDisplay"></div>
+                    </div>
+
+                    <!-- Input Field -->
+                    <div class="input-container">
+                        <input type="text" id="expressionInput" class="expression-input" 
+                               placeholder="Enter expression (e.g., sqrt(16) + 2^3)" 
+                               autocomplete="off">
+                        <button id="calculateBtn" class="calculate-btn">Calculate</button>
+                    </div>
+
+                    <!-- Button Grid -->
+                    <div class="button-grid">
+                        <!-- First Row -->
+                        <button class="btn btn-secondary" onclick="clearAll()">C</button>
+                        <button class="btn btn-secondary" onclick="clearEntry()">CE</button>
+                        <button class="btn btn-secondary" onclick="deleteLast()">⌫</button>
+                        <button class="btn btn-operator" onclick="insertOperator('/')">/</button>
+
+                        <!-- Second Row -->
+                        <button class="btn btn-number" onclick="inputNumber('7')">7</button>
+                        <button class="btn btn-number" onclick="inputNumber('8')">8</button>
+                        <button class="btn btn-number" onclick="inputNumber('9')">9</button>
+                        <button class="btn btn-operator" onclick="insertOperator('*')">×</button>
+
+                        <!-- Third Row -->
+                        <button class="btn btn-number" onclick="inputNumber('4')">4</button>
+                        <button class="btn btn-number" onclick="inputNumber('5')">5</button>
+                        <button class="btn btn-number" onclick="inputNumber('6')">6</button>
+                        <button class="btn btn-operator" onclick="insertOperator('-')">-</button>
+
+                        <!-- Fourth Row -->
+                        <button class="btn btn-number" onclick="inputNumber('1')">1</button>
+                        <button class="btn btn-number" onclick="inputNumber('2')">2</button>
+                        <button class="btn btn-number" onclick="inputNumber('3')">3</button>
+                        <button class="btn btn-operator" onclick="insertOperator('+')">+</button>
+
+                        <!-- Fifth Row -->
+                        <button class="btn btn-number" onclick="inputNumber('0')">0</button>
+                        <button class="btn btn-number" onclick="inputNumber('.')">.</button>
+                        <button class="btn btn-secondary" onclick="insertOperator('(')">(</button>
+                        <button class="btn btn-secondary" onclick="insertOperator(')')">)</button>
+
+                        <!-- Sixth Row - Advanced Functions -->
+                        <button class="btn btn-function" onclick="insertFunction('sqrt(')">√</button>
+                        <button class="btn btn-function" onclick="insertFunction('^')">x²</button>
+                        <button class="btn btn-function" onclick="insertFunction('sin(')">sin</button>
+                        <button class="btn btn-function" onclick="insertFunction('cos(')">cos</button>
+
+                        <!-- Seventh Row -->
+                        <button class="btn btn-function" onclick="insertFunction('tan(')">tan</button>
+                        <button class="btn btn-function" onclick="insertFunction('log(')">log</button>
+                        <button class="btn btn-function" onclick="insertFunction('ln(')">ln</button>
+                        <button class="btn btn-equals" onclick="calculate()">=</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Section -->
+            <div class="history-section">
+                <div class="history-header">
+                    <h3>Calculation History</h3>
+                    <div class="history-controls">
+                        <button id="clearHistoryBtn" class="btn-small btn-danger">Clear All</button>
+                        <button id="exportBtn" class="btn-small btn-primary">Export</button>
+                    </div>
+                </div>
+                <div class="history-list" id="historyList">
+                    <div class="history-empty">
+                        <p>No calculations yet</p>
+                        <small>Your calculation history will appear here</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Export Modal -->
+        <div id="exportModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Export Calculations</h3>
+                    <span class="close-btn" id="closeModal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="export-options">
+                        <button id="exportTxtBtn" class="btn btn-secondary">Download as TXT</button>
+                        <button id="exportJsonBtn" class="btn btn-secondary">Download as JSON</button>
+                        <button id="copyBtn" class="btn btn-primary">Copy to Clipboard</button>
+                    </div>
+                    <div class="preview-section">
+                        <h4>Preview:</h4>
+                        <pre id="exportPreview" class="export-preview"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast">
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
